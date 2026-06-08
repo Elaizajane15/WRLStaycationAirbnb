@@ -23,11 +23,7 @@ export default function PageReviews({ openBooking }) {
                 <div style={{ color: "#b8956a", fontSize: 24, letterSpacing: 3 }}>★★★★★</div>
                 <div style={{ fontSize: 12, color: "#9a8a7a", letterSpacing: 1, marginTop: 6 }}>Based on recent guest stays</div>
                 <div style={{ display: "flex", gap: 20, marginTop: 16, flexWrap: "wrap", justifyContent: "center" }}>
-<<<<<<< HEAD
-                  {[ ["Cleanliness","5.0" ],["Accuracy","5.0" ],["Location","4.9" ],["Value","4.8" ]].map(([l,v]) => (
-=======
                   {[["Cleanliness","5.0"],["Accuracy","5.0"],["Location","4.9"],["Value","4.8"]].map(([l,v]) => (
->>>>>>> ccf38d8 (Update UI, assets, and restructure components)
                     <div key={l} style={{ textAlign: "center" }}>
                       <div style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 22, color: "#b8956a" }}>{v}</div>
                       <div style={{ fontSize: 11, color: "#9a8a7a", letterSpacing: 1 }}>{l}</div>

@@ -19,11 +19,7 @@ export default function GlobalStyles() {
     .btn-outline-gold{background:transparent;color:#b8956a;border:1px solid #b8956a;font-size:11px;letter-spacing:3px;text-transform:uppercase;padding:14px 36px;transition:all .3s;}
     .btn-outline-gold:hover{background:#b8956a;color:#fff;}
     .btn-outline-white{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.65);font-size:11px;letter-spacing:3px;text-transform:uppercase;padding:14px 36px;transition:all .3s;}
-<<<<<<< HEAD
-    .btn-outline-white:hover{background:rgba(255,255,255,.12);}    
-=======
     .btn-outline-white:hover{background:rgba(255,255,255,.12);}
->>>>>>> ccf38d8 (Update UI, assets, and restructure components)
     .photo-hover img{transition:transform .6s ease;}
     .photo-hover:hover img{transform:scale(1.06);}
     .card{background:#fff;border:1px solid #e8e0d5;}

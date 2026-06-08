@@ -31,11 +31,7 @@ export default function PageAbout({ openBooking }) {
               Whether you're here for a romantic couple's retreat, a fun-filled family weekend, or a memorable barkada sleepover for up to 6 guests — this place is your sanctuary above the city.
             </p>
             <div style={{ display: "flex", gap: 40, flexWrap: "wrap" }}>
-<<<<<<< HEAD
-              {[ ["6","Max Guests" ],["4.9★","Rating" ],["2PM","Check-in" ]].map(([v, l]) => (
-=======
-              {[["6","Max Guests"],["4.9★","Rating"],["2PM","Check-in"]].map(([v, l]) => (
->>>>>>> ccf38d8 (Update UI, assets, and restructure components)
+              {[["10","Max Guests"],["4.9★","Rating"],["2PM","Check-in"]].map(([v, l]) => (
                 <div key={l}>
                   <div className="serif" style={{ fontSize: 38, fontWeight: 500, color: "#b8956a" }}>{v}</div>
                   <div style={{ fontSize: 11, letterSpacing: 2, textTransform: "uppercase", color: "#9a8a7a", marginTop: 4 }}>{l}</div>
@@ -84,6 +80,14 @@ export default function PageAbout({ openBooking }) {
             Basak Sudtungan, Lapu-Lapu City, Cebu<br />
             <em style={{ color: "#b8956a" }}>In front of Benthel Asia School</em>
           </p>
+          <div style={{ maxWidth: 800, margin: "0 auto 32px", border: "1px solid #e8e0d5" }}>
+            <iframe
+              title="Royal Ocean Crest Mactan location"
+              src="https://maps.google.com/maps?q=Royal+Ocean+Crest+Mactan+ROMA+Basak+Sudtungan+Lapu-lapu+City&output=embed"
+              width="100%" height="340" style={{ border: 0, display: "block" }}
+              loading="lazy" referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap", justifyContent: "center" }}>
             {nearby.map((n, i) => (
               <div key={i} style={{ background: "#fff", border: "1px solid #e8e0d5", padding: "14px 20px", display: "flex", alignItems: "center", gap: 8 }}>

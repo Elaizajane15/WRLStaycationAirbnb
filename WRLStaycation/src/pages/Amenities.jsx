@@ -53,11 +53,7 @@ export default function PageAmenities({ openBooking }) {
       <section style={{ padding: "70px 6%" }}>
         <div className="two-col" style={{ maxWidth: 1100, margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 60, alignItems: "center" }}>
           <div style={{ overflow: "hidden" }}>
-<<<<<<< HEAD
-            <img src={photos[5]} alt="kitchen" style={{ width: "100%", height: 340, objectFit: "cover" }} />
-=======
             <img src="/43.jpg" alt="kitchen" style={{ width: "100%", height: 340, objectFit: "cover" }} />
->>>>>>> ccf38d8 (Update UI, assets, and restructure components)
           </div>
           <div>
             <p className="tag">Fully Equipped Kitchen</p>
