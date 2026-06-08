@@ -1,15 +1,4 @@
 export const photos = [
-<<<<<<< HEAD
-  "/mnt/user-data/uploads/photo1.jpg",
-  "/mnt/user-data/uploads/photo3.jpg",
-  "/mnt/user-data/uploads/photo_4.jpg",
-  "/mnt/user-data/uploads/photo5.jpg",
-  "/mnt/user-data/uploads/photo6.jpg",
-  "/mnt/user-data/uploads/43.jpg",
-  "/mnt/user-data/uploads/32.jpg",
-  "/mnt/user-data/uploads/23.jpg",
-  "/mnt/user-data/uploads/ds.jpg",
-=======
   "/photo3.jpg",
   "/photo 4.jpg",
   "/photo5.jpg",
@@ -19,7 +8,6 @@ export const photos = [
   "/ds.jpg",
   "/43.jpg",
   "/ds.jpg",
->>>>>>> ccf38d8 (Update UI, assets, and restructure components)
 ];
 
 export const amenities = [

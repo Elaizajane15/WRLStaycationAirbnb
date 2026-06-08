@@ -1,15 +1,9 @@
-<<<<<<< HEAD
-import React, { useState } from 'react';
-=======
 import React, { useState, useRef } from 'react';
->>>>>>> ccf38d8 (Update UI, assets, and restructure components)
 import { photos, reviews } from '../data';
 import Lightbox from '../components/Lightbox';
 
 export default function PageHome({ setPage, openBooking }) {
   const [lbIdx, setLbIdx] = useState(null);
-<<<<<<< HEAD
-=======
   const [muted, setMuted] = useState(true);
   const videoRef = useRef(null);
 
@@ -20,20 +14,15 @@ export default function PageHome({ setPage, openBooking }) {
       return next;
     });
   };
->>>>>>> ccf38d8 (Update UI, assets, and restructure components)
 
   return (
     <div>
       {/* HERO */}
       <section style={{ position: "relative", height: "100vh", minHeight: 600, overflow: "hidden" }}>
-<<<<<<< HEAD
-        <img src={photos[7]} alt="hero" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
-=======
         <video ref={videoRef} src="/video.mp4" autoPlay loop muted={muted} playsInline style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
         <button onClick={toggleSound} aria-label={muted ? "Unmute video" : "Mute video"} style={{ position: "absolute", bottom: 28, right: 28, zIndex: 2, background: "rgba(20,15,10,.45)", border: "1px solid rgba(255,255,255,.4)", borderRadius: "50%", width: 44, height: 44, display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 18, cursor: "pointer", backdropFilter: "blur(6px)" }}>
           {muted ? "🔇" : "🔊"}
         </button>
->>>>>>> ccf38d8 (Update UI, assets, and restructure components)
         <div style={{ position: "absolute", inset: 0, background: "linear-gradient(160deg,rgba(20,15,10,.55) 0%,rgba(20,15,10,.25) 50%,rgba(20,15,10,.7) 100%)" }} />
         <div style={{ position: "relative", zIndex: 1, height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", textAlign: "center", padding: "0 24px", paddingTop: 70 }}>
           <p className="tag fade-up d1" style={{ color: "rgba(255,255,255,.75)", marginBottom: 14 }}>Royal Ocean Crest · Mactan, Cebu</p>
@@ -54,11 +43,6 @@ export default function PageHome({ setPage, openBooking }) {
       {/* HIGHLIGHTS STRIP */}
       <section style={{ background: "#f2ede5", padding: "40px 6%" }}>
         <div style={{ maxWidth: 1100, margin: "0 auto", display: "flex", gap: 12, flexWrap: "wrap", justifyContent: "center" }}>
-<<<<<<< HEAD
-          {[ ["🛏️","Sleeps 6","Double beds + sofa" ],["🏊","Pool View","Private balcony" ],["🍳","Full Kitchen","Cook your meals" ],["📶","Free WiFi","Smart TV included" ],["✈️","Near Airport","20–25 min drive" ]].map(([icon, title, sub]) => (
-            <div key={title} style={{ flex: "1 1 180px", background: "#fff", border: "1px solid #e8e0d5", padding: "24px 20px", textAlign: "center" }}>
-              <div style={{ fontSize: 28, marginBottom: 8 }}>{icon}</div>
-=======
           {[["🛏️","Maximum 10 pax","Double beds + sofa",["/23.jpg","/photo 4.jpg"]],["🏊","Pool View","Private balcony",["/32.jpg","/ds.jpg"]],["🍳","Full Kitchen","Cook your meals",["/photo5.jpg","/43.jpg"]],["📶","Free WiFi","Smart TV included"],["✈️","Near Airport","20–25 min drive"]].map(([icon, title, sub, images]) => (
             <div key={title} style={{ flex: "1 1 180px", background: "#fff", border: "1px solid #e8e0d5", padding: "24px 20px", textAlign: "center" }}>
               {images ? (
@@ -70,7 +54,6 @@ export default function PageHome({ setPage, openBooking }) {
               ) : (
                 <div style={{ fontSize: 28, marginBottom: 8 }}>{icon}</div>
               )}
->>>>>>> ccf38d8 (Update UI, assets, and restructure components)
               <div style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 18, fontWeight: 500, marginBottom: 4 }}>{title}</div>
               <div style={{ fontSize: 12, color: "#9a8a7a" }}>{sub}</div>
             </div>
