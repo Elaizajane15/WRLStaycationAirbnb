@@ -21,8 +21,13 @@ export default function Navbar({ page, setPage, openBooking }) {
   return (
     <>
       <nav style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 200, background: navBg, borderBottom: navBorder, backdropFilter: scrolled || !isHome ? "blur(10px)" : "none", height: 70, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 6%", transition: "all .35s" }}>
+<<<<<<< HEAD
         <button onClick={() => go("Home")} style={{ background: "none", border: "none", fontFamily: "'Cormorant Garamond',serif", fontSize: 21, fontWeight: 500, letterSpacing: 1, color: textColor, transition: "color .35s" }}>
           Royal Ocean Crest
+=======
+        <button onClick={() => go("Home")} style={{ background: "none", border: "none", padding: 0, display: "flex", alignItems: "center" }}>
+          <img src="/Logo.jpg" alt="WRL Condo Rent" style={{ height: 44, borderRadius: 6 }} />
+>>>>>>> ccf38d8 (Update UI, assets, and restructure components)
         </button>
         <div className="hide-mobile" style={{ display: "flex", gap: 30, alignItems: "center" }}>
           {pages.map(p => (

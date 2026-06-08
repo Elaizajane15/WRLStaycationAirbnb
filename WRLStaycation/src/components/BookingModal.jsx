@@ -54,7 +54,15 @@ export default function BookingModal({ onClose }) {
                 {[["checkin","Check-in","date"],["checkout","Check-out","date"],["nights","Nights","number"]].map(([n,l,t]) => (
                   <div key={n} style={{ marginBottom: 22 }}>
                     <label className="form-label">{l} *</label>
+<<<<<<< HEAD
                     <input name={n} type={t} required value={form[n]} onChange={change} className="form-field" min={t==="date"?new Date().toISOString().split("T")[0]:"1"} />
+=======
+                    <input
+                      name={n} type={t} required value={form[n]} onChange={change} className="form-field"
+                      min={t==="date" ? new Date().toISOString().split("T")[0] : "1"}
+                      max={t==="date" ? `${new Date().getFullYear()+1}-12-31` : undefined}
+                    />
+>>>>>>> ccf38d8 (Update UI, assets, and restructure components)
                   </div>
                 ))}
               </div>

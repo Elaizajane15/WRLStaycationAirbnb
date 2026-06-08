@@ -31,7 +31,11 @@ export default function PageAbout({ openBooking }) {
               Whether you're here for a romantic couple's retreat, a fun-filled family weekend, or a memorable barkada sleepover for up to 6 guests — this place is your sanctuary above the city.
             </p>
             <div style={{ display: "flex", gap: 40, flexWrap: "wrap" }}>
+<<<<<<< HEAD
               {[ ["6","Max Guests" ],["4.9★","Rating" ],["2PM","Check-in" ]].map(([v, l]) => (
+=======
+              {[["6","Max Guests"],["4.9★","Rating"],["2PM","Check-in"]].map(([v, l]) => (
+>>>>>>> ccf38d8 (Update UI, assets, and restructure components)
                 <div key={l}>
                   <div className="serif" style={{ fontSize: 38, fontWeight: 500, color: "#b8956a" }}>{v}</div>
                   <div style={{ fontSize: 11, letterSpacing: 2, textTransform: "uppercase", color: "#9a8a7a", marginTop: 4 }}>{l}</div>

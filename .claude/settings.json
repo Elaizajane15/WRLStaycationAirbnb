@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx --yes chromium-cli --version)",
+      "Bash(curl -s http://localhost:5178/src/pages/Home.jsx -o /dev/null -w \"Home.jsx compile status: %{http_code}\\\\n\")"
+    ]
+  }
+}
