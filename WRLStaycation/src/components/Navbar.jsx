@@ -1,50 +1,81 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import { BrandMark } from './Decor';
 
 export default function Navbar({ page, setPage, openBooking }) {
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const progressRef = useRef(null);
   const pages = ["Home", "About", "Amenities", "Reviews", "Contact"];
 
   useEffect(() => {
-    const fn = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", fn);
+    let lastY = window.scrollY;
+    const fn = () => {
+      const y = window.scrollY;
+      setScrolled(y > 50);
+      setHidden(y > 300 && y > lastY);
+      lastY = y;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (progressRef.current) progressRef.current.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+    };
+    fn();
+    window.addEventListener("scroll", fn, { passive: true });
     return () => window.removeEventListener("scroll", fn);
   }, []);
 
-  const isHome = page === "Home";
-  const navBg = scrolled || !isHome ? "rgba(250,248,245,0.97)" : "transparent";
-  const navBorder = scrolled || !isHome ? "1px solid #e8e0d5" : "none";
-  const textColor = scrolled || !isHome ? "#2c2419" : "#fff";
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
+  }, [mobileOpen]);
+
+  const solid = scrolled;
+  const textColor = "var(--ink)";
 
   const go = (p) => { setPage(p); setMobileOpen(false); window.scrollTo(0, 0); };
 
   return (
     <>
-      <nav style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 200, background: navBg, borderBottom: navBorder, backdropFilter: scrolled || !isHome ? "blur(10px)" : "none", height: 70, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 6%", transition: "all .35s" }}>
-        <button onClick={() => go("Home")} style={{ background: "none", border: "none", padding: 0, display: "flex", alignItems: "center" }}>
-          <img src="/Logo.jpg" alt="WRL Condo Rent" style={{ height: 44, borderRadius: 6 }} />
+      <div ref={progressRef} className="scroll-progress" />
+      <nav style={{
+        position: "fixed", top: 0, left: 0, right: 0, zIndex: 200,
+        background: solid ? "rgba(246,241,234,0.92)" : "var(--cream)",
+        borderBottom: solid ? "1px solid var(--line)" : "1px solid transparent",
+        backdropFilter: solid ? "blur(12px)" : "none",
+        height: solid ? 68 : 88,
+        display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 4%",
+        transform: hidden && !mobileOpen ? "translateY(-100%)" : "translateY(0)",
+        transition: "height .5s cubic-bezier(.22,1,.36,1), background .5s, transform .5s cubic-bezier(.22,1,.36,1), border-color .5s",
+        animation: "fadeIn .8s ease both",
+      }}>
+        <button className="brand" onClick={() => go("Home")} style={{ position: "relative", zIndex: 210 }} aria-label="WRL Staycation home">
+          <BrandMark size={solid ? 32 : 38} />
+          <span>
+            <span className="brand-name">WRL Staycation</span>
+            <span className="brand-sub">Pool View Condo Stay</span>
+          </span>
         </button>
-        <div className="hide-mobile" style={{ display: "flex", gap: 30, alignItems: "center" }}>
+        <div className="hide-mobile" style={{ display: "flex", gap: 34, alignItems: "center" }}>
           {pages.map(p => (
-            <button key={p} onClick={() => go(p)} style={{ background: "none", border: "none", fontFamily: "'Jost',sans-serif", fontSize: 12, letterSpacing: 2, textTransform: "uppercase", color: page === p ? "#b8956a" : textColor, transition: "color .35s", borderBottom: page === p ? "1px solid #b8956a" : "none", paddingBottom: 2 }}>
+            <button key={p} onClick={() => go(p)} className={`nav-link link-line${page === p ? " active" : ""}`} style={{ color: page === p ? "var(--gold)" : textColor }}>
               {p}
             </button>
           ))}
-          <button className="btn-gold" style={{ padding: "10px 24px", fontSize: 11 }} onClick={openBooking}>Book Now</button>
+          <button className="btn-gold" style={{ padding: "13px 24px", marginLeft: 6 }} onClick={openBooking}>Book a Stay</button>
         </div>
-        <button className="show-mobile" style={{ background: "none", border: "none", flexDirection: "column", gap: 5, padding: 8, display: "none" }} onClick={() => setMobileOpen(!mobileOpen)}>
-          {[0,1,2].map(i => <span key={i} style={{ width: 24, height: 1.5, background: textColor, display: "block", transition: "all .3s" }} />)}
+        <button className={`burger show-mobile${mobileOpen ? " open" : ""}`} style={{ display: "none" }} onClick={() => setMobileOpen(o => !o)} aria-label="Toggle menu">
+          {[0, 1, 2].map(i => <span key={i} style={{ background: textColor }} />)}
         </button>
       </nav>
-      {mobileOpen && (
-        <div style={{ position: "fixed", inset: 0, background: "#faf8f5", zIndex: 199, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 28 }}>
-          <button onClick={() => setMobileOpen(false)} style={{ position: "absolute", top: 20, right: 24, background: "none", border: "none", fontSize: 28, color: "#2c2419" }}>×</button>
-          {pages.map(p => (
-            <button key={p} onClick={() => go(p)} style={{ background: "none", border: "none", fontFamily: "'Jost',sans-serif", fontSize: 15, letterSpacing: 2, textTransform: "uppercase", color: page === p ? "#b8956a" : "#2c2419" }}>{p}</button>
-          ))}
+
+      <div className={`mobile-menu${mobileOpen ? " open" : ""}`} aria-hidden={!mobileOpen}>
+        {pages.map((p, i) => (
+          <button key={p} onClick={() => go(p)} className="m-item serif" style={{ '--i': i, background: "none", border: "none", fontSize: 36, fontWeight: 400, color: page === p ? "var(--gold)" : "var(--ink)" }}>
+            {p}
+          </button>
+        ))}
+        <div className="m-item" style={{ '--i': pages.length, marginTop: 12 }}>
           <button className="btn-gold" onClick={() => { openBooking(); setMobileOpen(false); }}>Book Now</button>
         </div>
-      )}
+      </div>
     </>
   );
 }

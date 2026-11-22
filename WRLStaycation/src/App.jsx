@@ -1,8 +1,10 @@
-import React, { useState } from 'react';
+import { useEffect, useState } from 'react';
 import GlobalStyles from './components/GlobalStyles';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import BookingModal from './components/BookingModal';
+import Icon from './components/Icon';
+import ScrollEffects from './components/ScrollEffects';
 
 import PageHome from './pages/Home';
 import PageAbout from './pages/About';
@@ -13,8 +15,24 @@ import PageContact from './pages/Contact';
 export default function App() {
   const [page, setPage] = useState("Home");
   const [bookingOpen, setBookingOpen] = useState(false);
+  const [prefill, setPrefill] = useState(null);
+  const [footerVisible, setFooterVisible] = useState(false);
 
-  const openBooking = () => setBookingOpen(true);
+  // Hide the floating button while the footer (which has its own Book Now) is on screen.
+  useEffect(() => {
+    const footer = document.querySelector("footer");
+    if (!footer || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(([e]) => setFooterVisible(e.isIntersecting));
+    io.observe(footer);
+    return () => io.disconnect();
+  }, []);
+
+  // Accepts optional { checkin, checkout, guests } from the booking bar.
+  // (When used directly as onClick it receives a click event, which is ignored.)
+  const openBooking = (values) => {
+    setPrefill(values && "checkin" in values ? values : null);
+    setBookingOpen(true);
+  };
 
   const pageMap = {
     Home: <PageHome setPage={setPage} openBooking={openBooking} />,
@@ -27,19 +45,17 @@ export default function App() {
   return (
     <>
       <GlobalStyles />
+      <ScrollEffects page={page} />
       <Navbar page={page} setPage={setPage} openBooking={openBooking} />
-      <main>{pageMap[page]}</main>
+      <main key={page} className="page-enter">{pageMap[page]}</main>
       <Footer setPage={setPage} openBooking={openBooking} />
 
-      {/* Floating Book Button */}
-      <button className="btn-gold" onClick={openBooking}
-        style={{ position: "fixed", bottom: 28, right: 28, zIndex: 90, boxShadow: "0 6px 24px rgba(184,149,106,.4)", fontSize: 11, letterSpacing: 2, padding: "13px 22px", transition: "all .3s" }}
-        onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-3px)"; e.currentTarget.style.boxShadow = "0 10px 32px rgba(184,149,106,.5)"; }}
-        onMouseLeave={e => { e.currentTarget.style.transform = "translateY(0)"; e.currentTarget.style.boxShadow = "0 6px 24px rgba(184,149,106,.4)"; }}>
-        Book Now
+      <button className={`btn-gold float-book${footerVisible ? " is-hidden" : ""}`} onClick={openBooking} aria-hidden={footerVisible} tabIndex={footerVisible ? -1 : 0}>
+        <span className="pulse" />
+        Book Now <Icon name="arrowRight" size={14} />
       </button>
 
-      {bookingOpen && <BookingModal onClose={() => setBookingOpen(false)} />}
+      {bookingOpen && <BookingModal prefill={prefill} onClose={() => setBookingOpen(false)} />}
     </>
   );
 }

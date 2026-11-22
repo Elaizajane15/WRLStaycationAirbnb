@@ -1,65 +1,87 @@
-import React from 'react';
-import { photos, reviews } from '../data';
+import { reviews, airbnb, facebook, initials, reviewSourceLabel } from '../data';
+import RecommendBadge from '../components/RecommendBadge';
+import GuestFavorite from '../components/GuestFavorite';
+import PageHeader from '../components/PageHeader';
+import Reveal from '../components/Reveal';
+import CountUp from '../components/CountUp';
+import Icon, { Stars } from '../components/Icon';
 
 export default function PageReviews({ openBooking }) {
   return (
-    <div style={{ paddingTop: 70 }}>
-      <div style={{ position: "relative", height: 340, overflow: "hidden" }}>
-        <img src={photos[8]} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-        <div style={{ position: "absolute", inset: 0, background: "rgba(20,15,10,.55)" }} />
-        <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", textAlign: "center", color: "#fff" }}>
-          <p className="tag" style={{ color: "rgba(255,255,255,.7)", marginBottom: 12 }}>What Guests Say</p>
-          <h1 className="serif" style={{ fontSize: "clamp(36px,6vw,68px)", fontWeight: 300 }}>Guest Reviews</h1>
-        </div>
-      </div>
+    <div>
+      <PageHeader image="/photos/pool.jpg" tag="What Guests Say" title="Guest Reviews" height={360} />
 
-      <section style={{ padding: "80px 6%" }}>
+      <section style={{ padding: "90px 6%" }}>
         <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-          {/* Rating summary */}
-          <div style={{ textAlign: "center", marginBottom: 60 }}>
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 20, flexWrap: "wrap" }}>
-              <div className="serif" style={{ fontSize: 80, color: "#b8956a", lineHeight: 1 }}>4.9</div>
-              <div>
-                <div style={{ color: "#b8956a", fontSize: 24, letterSpacing: 3 }}>★★★★★</div>
-                <div style={{ fontSize: 12, color: "#9a8a7a", letterSpacing: 1, marginTop: 6 }}>Based on recent guest stays</div>
-                <div style={{ display: "flex", gap: 20, marginTop: 16, flexWrap: "wrap", justifyContent: "center" }}>
-                  {[["Cleanliness","5.0"],["Accuracy","5.0"],["Location","4.9"],["Value","4.8"]].map(([l,v]) => (
-                    <div key={l} style={{ textAlign: "center" }}>
-                      <div style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 22, color: "#b8956a" }}>{v}</div>
-                      <div style={{ fontSize: 11, color: "#9a8a7a", letterSpacing: 1 }}>{l}</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
+          {/* Guest favorite */}
+          <Reveal className="fav-banner">
+            <GuestFavorite size={52} showRating={false} />
+            <p style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.7, maxWidth: 340 }}>
+              One of the most loved homes on Airbnb, based on ratings, reviews, and reliability.
+            </p>
+          </Reveal>
 
+          {/* Rating summary */}
+          <Reveal className="two-col" style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: 60, alignItems: "center", maxWidth: 760, margin: "0 auto 80px" }}>
+            <div style={{ textAlign: "center" }}>
+              <div className="serif" style={{ fontSize: 96, color: "var(--gold)", lineHeight: 1, fontWeight: 300 }}>
+                <CountUp to={airbnb.rating} decimals={1} />
+              </div>
+              <Stars count={5} size={20} />
+              <div style={{ fontSize: 12, color: "var(--subtle)", letterSpacing: 1, marginTop: 10 }}>{airbnb.reviewCount} reviews on Airbnb</div>
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+              {airbnb.categories.map(([l, v], i) => (
+                <div key={l}>
+                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12, letterSpacing: 1.5, textTransform: "uppercase", color: "var(--muted)", marginBottom: 8 }}>
+                    <span>{l}</span>
+                    <span className="serif" style={{ fontSize: 18, color: "var(--gold)", letterSpacing: 0 }}>{v.toFixed(1)}</span>
+                  </div>
+                  <div className="bar"><span style={{ '--w': v / 5, '--d': `${300 + i * 110}ms` }} /></div>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+
+          {/* Facebook recommendations */}
+          <Reveal className="sec-head">
+            <h2>What Our Guests Say</h2>
+            <p>
+              {reviews.filter(r => r.source === "airbnb").length} Airbnb reviews · <strong style={{ color: "var(--gold)" }}>100% recommend</strong> on Facebook ·{" "}
+              <a href={facebook.reviewsUrl} target="_blank" rel="noreferrer" style={{ color: "var(--gold)", textDecoration: "underline" }}>See them on Facebook</a>
+            </p>
+          </Reveal>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(300px,1fr))", gap: 20 }}>
             {reviews.map((r, i) => (
-              <div key={i} className="card" style={{ padding: 30 }}>
-                <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 18 }}>
-                  <div style={{ width: 44, height: 44, borderRadius: "50%", background: "#f2ede5", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 13, fontWeight: 500, color: "#b8956a", border: "1px solid #e8e0d5", flexShrink: 0 }}>{r.avatar}</div>
-                  <div>
-                    <div style={{ fontSize: 14, fontWeight: 500 }}>{r.name}</div>
-                    <div style={{ fontSize: 12, color: "#9a8a7a" }}>{r.date}</div>
+              <Reveal key={r.name} delay={(i % 3) * 120}>
+                <div className="review-card" style={{ padding: 32 }}>
+                  <Icon name="quote" size={54} className="quote-mark" />
+                  <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 16 }}>
+                    <div className="avatar" style={{ width: 46, height: 46 }}>{initials(r.name)}</div>
+                    <div>
+                      <div style={{ fontSize: 14, fontWeight: 500 }}>{r.name}</div>
+                      <div style={{ fontSize: 12, color: "var(--subtle)" }}>{r.date} · via {reviewSourceLabel(r)}</div>
+                    </div>
                   </div>
-                  <div style={{ marginLeft: "auto", color: "#b8956a", letterSpacing: 2, fontSize: 13 }}>{"★".repeat(r.rating)}</div>
+                  <RecommendBadge review={r} />
+                  <p style={{ fontSize: 14, lineHeight: 1.85, color: "var(--muted)", fontStyle: "italic", marginTop: 14 }}>&ldquo;{r.text}&rdquo;</p>
                 </div>
-                <p style={{ fontSize: 13, lineHeight: 1.85, color: "#6b5d4f", fontStyle: "italic" }}>&quot;{r.text}&quot;</p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      <section style={{ background: "#f2ede5", padding: "70px 6%", textAlign: "center" }}>
-        <p className="tag" style={{ marginBottom: 12 }}>Join Our Happy Guests</p>
-        <div className="divider" style={{ margin: "0 auto 20px" }} />
-        <h2 className="section-title" style={{ marginBottom: 16 }}>Ready to Experience It?</h2>
-        <p style={{ fontSize: 14, color: "#6b5d4f", marginBottom: 32, maxWidth: 420, margin: "0 auto 32px" }}>
-          Book your stay today and create your own memorable experience at Royal Ocean Crest Mactan.
-        </p>
-        <button className="btn-gold" onClick={openBooking}>Book Now</button>
+      <section style={{ background: "var(--sand)", padding: "80px 6%", textAlign: "center" }}>
+        <Reveal className="center">
+          <p className="tag" style={{ marginBottom: 12 }}>Join Our Happy Guests</p>
+          <div className="divider" style={{ margin: "0 auto 20px" }} />
+          <h2 className="section-title" style={{ marginBottom: 16 }}>Ready to <em>Experience It?</em></h2>
+          <p style={{ fontSize: 14, color: "var(--muted)", maxWidth: 420, margin: "0 auto 34px", lineHeight: 1.8 }}>
+            Book your stay today and create your own memorable experience at Royal Ocean Crest Mactan.
+          </p>
+          <button className="btn-gold" onClick={openBooking}>Book Now <Icon name="arrowRight" size={14} /></button>
+        </Reveal>
       </section>
     </div>
   );

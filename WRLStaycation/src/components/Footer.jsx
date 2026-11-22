@@ -1,34 +1,40 @@
-import React from 'react';
+import Reveal from './Reveal';
+import Icon from './Icon';
+import { BrandMark } from './Decor';
 
 export default function Footer({ setPage, openBooking }) {
+  const year = new Date().getFullYear();
   return (
-    <footer style={{ background: "#1c1510", color: "rgba(255,255,255,.55)", padding: "48px 6% 32px" }}>
-      <div style={{ maxWidth: 1100, margin: "0 auto", display: "flex", flexWrap: "wrap", gap: 32, justifyContent: "space-between", alignItems: "flex-start", marginBottom: 32 }}>
+    <footer className="on-dark" style={{ background: "var(--ink-deep)", color: "rgba(255,255,255,.55)", padding: "64px 4% 32px" }}>
+      <Reveal style={{ display: "flex", flexWrap: "wrap", gap: 40, justifyContent: "space-between", alignItems: "flex-start", marginBottom: 40 }}>
         <div>
-          <div style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 20, color: "#fff", marginBottom: 8 }}>Royal Ocean Crest</div>
-          <div style={{ fontSize: 12, lineHeight: 1.8, marginBottom: 14 }}>Basak Sudtungan, Lapu-Lapu City<br />Mactan, Cebu, Philippines</div>
-          <div style={{ display: "flex", gap: 16 }}>
-            <a href="https://www.facebook.com/profile.php?id=61570848771560" target="_blank" rel="noreferrer" style={{ color: "rgba(255,255,255,.55)", fontSize: 11, letterSpacing: 1, textTransform: "uppercase", transition: "color .2s" }}
-              onMouseEnter={e => e.currentTarget.style.color = "#b8956a"}
-              onMouseLeave={e => e.currentTarget.style.color = "rgba(255,255,255,.55)"}>Facebook</a>
-            <a href="https://airbnb.com/h/wrlcondoforrent" target="_blank" rel="noreferrer" style={{ color: "rgba(255,255,255,.55)", fontSize: 11, letterSpacing: 1, textTransform: "uppercase", transition: "color .2s" }}
-              onMouseEnter={e => e.currentTarget.style.color = "#b8956a"}
-              onMouseLeave={e => e.currentTarget.style.color = "rgba(255,255,255,.55)"}>Airbnb</a>
+          <div className="brand" style={{ color: "#fff", marginBottom: 16 }}>
+            <BrandMark size={36} />
+            <span>
+              <span className="brand-name">WRL Staycation</span>
+              <span className="brand-sub" style={{ color: "rgba(255,255,255,.5)" }}>Pool View Condo Stay</span>
+            </span>
+          </div>
+          <div style={{ fontSize: 12, lineHeight: 1.8, marginBottom: 18, display: "flex", gap: 8 }}>
+            <Icon name="pin" size={16} style={{ color: "var(--gold)", flexShrink: 0, marginTop: 2 }} />
+            <span>Basak Sudtungan, Lapu-Lapu City<br />Mactan, Cebu, Philippines</span>
+          </div>
+          <div style={{ display: "flex", gap: 20 }}>
+            <a href="https://www.facebook.com/profile.php?id=61570848771560" target="_blank" rel="noreferrer" className="footer-link link-line">Facebook</a>
+            <a href="https://airbnb.com/h/wrlcondoforrent" target="_blank" rel="noreferrer" className="footer-link link-line">Airbnb</a>
           </div>
         </div>
-        <div style={{ display: "flex", gap: 20, flexWrap: "wrap" }}>
-          {["Home","About","Amenities","Reviews","Contact"].map(p => (
-            <button key={p} onClick={() => { setPage(p); window.scrollTo(0,0); }} style={{ background: "none", border: "none", color: "rgba(255,255,255,.55)", fontFamily: "'Jost',sans-serif", fontSize: 11, letterSpacing: 2, textTransform: "uppercase", transition: "color .2s" }}
-              onMouseEnter={e => e.currentTarget.style.color = "#b8956a"}
-              onMouseLeave={e => e.currentTarget.style.color = "rgba(255,255,255,.55)"}>
+        <div style={{ display: "flex", gap: 24, flexWrap: "wrap", alignItems: "center" }}>
+          {["Home", "About", "Amenities", "Reviews", "Contact"].map(p => (
+            <button key={p} onClick={() => { setPage(p); window.scrollTo(0, 0); }} className="footer-link link-line">
               {p}
             </button>
           ))}
-          <button onClick={openBooking} style={{ background: "none", border: "none", color: "#b8956a", fontFamily: "'Jost',sans-serif", fontSize: 11, letterSpacing: 2, textTransform: "uppercase" }}>Book Now</button>
+          <button onClick={openBooking} className="footer-link link-line" style={{ color: "var(--gold)" }}>Book Now</button>
         </div>
-      </div>
+      </Reveal>
       <div style={{ borderTop: "1px solid rgba(255,255,255,.08)", paddingTop: 24, display: "flex", flexWrap: "wrap", gap: 16, justifyContent: "space-between", fontSize: 11 }}>
-        <span>© 2025 Royal Ocean Crest Mactan · All rights reserved</span>
+        <span>© {year} Royal Ocean Crest Mactan · All rights reserved</span>
         <span>#RoyalOceanCrest · #StaycationGoals · #AirbnbExperience</span>
       </div>
     </footer>
