@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { photos, nearby, airbnb } from '../data';
+import { photos, nearby, airbnb, rates } from '../data';
 import Lightbox from '../components/Lightbox';
 import PageHeader from '../components/PageHeader';
 import Reveal from '../components/Reveal';
@@ -45,6 +45,38 @@ export default function PageAbout({ openBooking }) {
                 <div className="photo-tile" style={{ height: "100%" }} onClick={() => setLbIdx(i)}>
                   <img src={p} alt="" />
                   <span className="tile-icon"><Icon name="expand" size={18} /></span>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* RATES */}
+      <section style={{ background: "var(--sand)", padding: "80px 6%", marginBottom: 90 }}>
+        <div style={{ maxWidth: 820, margin: "0 auto" }}>
+          <Reveal className="center" style={{ textAlign: "center", marginBottom: 44 }}>
+            <p className="tag">Stay With Us</p>
+            <div className="divider" style={{ margin: "14px auto 20px" }} />
+            <h2 className="section-title">Our <em>Rates</em></h2>
+          </Reveal>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", gap: 20 }}>
+            {rates.map((r, i) => (
+              <Reveal key={r.label} delay={i * 140}>
+                <div className="feature-card" style={{ padding: "36px 30px", textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center", gap: 14 }}>
+                  <span className="icon-ring"><Icon name={r.icon} size={20} /></span>
+                  <p className="tag">{r.label}</p>
+                  <div>
+                    <span className="serif" style={{ fontSize: 46, fontWeight: 500, color: "var(--gold)", lineHeight: 1 }}>₱{r.price.toLocaleString()}</span>
+                    <span style={{ fontSize: 13, color: "var(--subtle)" }}> / {r.per}</span>
+                  </div>
+                  <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 8 }}>
+                    {r.notes.map(n => (
+                      <li key={n} style={{ fontSize: 13, color: "var(--muted)", display: "flex", alignItems: "center", gap: 8, justifyContent: "center" }}>
+                        <Icon name="check" size={13} style={{ color: "var(--gold)" }} />{n}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </Reveal>
             ))}

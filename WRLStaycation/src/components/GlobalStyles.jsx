@@ -255,7 +255,7 @@ export default function GlobalStyles() {
 
     .float-book{position:fixed;bottom:28px;right:28px;z-index:90;box-shadow:0 6px 24px rgba(var(--gold-rgb),.4);font-size:13px;padding:13px 24px;overflow:visible!important;animation:fadeUp .8s var(--ease) 1.2s both;}
     .float-book{transition:opacity .4s var(--ease),translate .5s var(--ease),transform .45s var(--ease),box-shadow .45s var(--ease);}
-    .float-book.is-hidden{opacity:0;translate:0 24px;pointer-events:none;}
+    .float-book.is-hidden{animation:none;opacity:0;translate:0 24px;pointer-events:none;}
     .float-book::before{border-radius:999px;}
     .float-book::after{display:none;}
     .float-book .pulse{position:absolute;inset:0;border:1px solid var(--gold);border-radius:999px;animation:pulse 2.4s var(--ease) infinite;pointer-events:none;}
@@ -487,6 +487,8 @@ export default function GlobalStyles() {
       .carousel-arrow{width:36px;height:36px;}
       .carousel-card{flex-direction:column;text-align:center;padding:26px 20px;gap:14px;}
       .page-card{margin:78px 12px 0;}
+      .book-band h2{flex-direction:column;gap:8px;}
+      .book-band{padding:40px 22px;}
     }
 
     /* ---------- Responsive ---------- */

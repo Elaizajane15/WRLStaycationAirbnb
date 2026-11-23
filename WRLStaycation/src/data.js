@@ -69,6 +69,24 @@ export const nearby = [
   { icon: "bridge", label: "CCLEX Access Road", dist: "Nearby" },
 ];
 
+// Prices in PHP. Edit here and the Rates section on the About page updates.
+export const rates = [
+  {
+    icon: "calendar",
+    label: "Short Term",
+    price: 1800,
+    per: "night",
+    notes: ["Good for 2 guests", "₱300 per extra guest", "₱300 cleaning fee", "Up to 10 guests"],
+  },
+  {
+    icon: "home",
+    label: "Long Term",
+    price: 35000,
+    per: "month",
+    notes: ["Monthly rental", "Monthly dues not included", "Or ₱1,300 per night, all in"],
+  },
+];
+
 export const facebook = {
   url: "https://www.facebook.com/profile.php?id=61570848771560",
   reviewsUrl: "https://www.facebook.com/profile.php?id=61570848771560&sk=reviews",

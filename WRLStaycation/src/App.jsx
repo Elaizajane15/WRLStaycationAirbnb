@@ -27,6 +27,22 @@ export default function App() {
     return () => io.disconnect();
   }, []);
 
+  // Also hide it while the home hero (which has its own booking buttons) is on screen,
+  // so it never sits on top of them on phones.
+  const [heroVisible, setHeroVisible] = useState(false);
+  useEffect(() => {
+    if (!("IntersectionObserver" in window)) return;
+    let io;
+    const raf = requestAnimationFrame(() => {
+      const ctas = document.querySelector(".hero-card .hero-ctas");
+      if (!ctas) { setHeroVisible(false); return; }
+      io = new IntersectionObserver(([e]) => setHeroVisible(e.isIntersecting));
+      io.observe(ctas);
+    });
+    return () => { cancelAnimationFrame(raf); if (io) io.disconnect(); };
+  }, [page]);
+  const hideFloat = footerVisible || heroVisible;
+
   // Accepts optional { checkin, checkout, guests } from the booking bar.
   // (When used directly as onClick it receives a click event, which is ignored.)
   const openBooking = (values) => {
@@ -50,7 +66,7 @@ export default function App() {
       <main key={page} className="page-enter">{pageMap[page]}</main>
       <Footer setPage={setPage} openBooking={openBooking} />
 
-      <button className={`btn-gold float-book${footerVisible ? " is-hidden" : ""}`} onClick={openBooking} aria-hidden={footerVisible} tabIndex={footerVisible ? -1 : 0}>
+      <button className={`btn-gold float-book${hideFloat ? " is-hidden" : ""}`} onClick={openBooking} aria-hidden={hideFloat} tabIndex={hideFloat ? -1 : 0}>
         <span className="pulse" />
         Book Now <Icon name="arrowRight" size={14} />
       </button>

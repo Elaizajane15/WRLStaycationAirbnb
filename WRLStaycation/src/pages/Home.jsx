@@ -29,6 +29,10 @@ const faqs = [
     a: <>Yes. WRL Staycation is a Guest Favorite on Airbnb, rated {airbnb.rating.toFixed(1)}. You can <a href={airbnb.url} target="_blank" rel="noreferrer" style={{ color: "var(--gold)", textDecoration: "underline" }}>view and book the listing here</a>.</>,
   },
   {
+    q: "How much is the rate?",
+    a: "Short term: ₱1,800 per night, good for 2 guests. Each extra guest is ₱300, and there is a ₱300 cleaning fee. Long term: ₱35,000 per month, not including monthly dues.",
+  },
+  {
     q: "What's the difference between booking on Airbnb and booking direct?",
     a: "Booking on Airbnb gives you Airbnb's guest protection and payment system. Booking direct means you reserve with us through the form on this site, with no platform service fees. A ₱1,000 refundable security deposit applies and the balance is settled upon check-in.",
   },
